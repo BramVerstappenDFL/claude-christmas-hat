@@ -1,0 +1,3 @@
+.DS_Store
+# The full screen recordings stay local; the repo holds the cropped demo.gif and demo.mp4.
+media/*.mov

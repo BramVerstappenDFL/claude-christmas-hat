@@ -1,5 +1,11 @@
 # Claude Christmas hat
 
+<p align="center">
+  <img src="media/demo.gif" alt="Claude in a Santa hat beside a twinkling Christmas tree, under a garland of blinking lights, with a countdown to Christmas above the Claude Code prompt" width="100%">
+</p>
+
+<p align="center"><a href="media/demo.mp4">Watch it as a video</a></p>
+
 A Claude Code mod that decorates the prompt in December: a small pixel-art Claude wearing a
 Santa hat next to a Christmas tree with twinkling lights, a garland of blinking lights across
 the window, and a countdown to Christmas with a bit of snow. It switches itself on on
