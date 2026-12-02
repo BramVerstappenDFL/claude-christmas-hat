@@ -1,0 +1,5 @@
+{
+  "name": "claude-christmas-hat",
+  "owner": { "name": "BramVerstappenDFL" },
+  "plugins": [{ "name": "december-hat", "source": "./" }]
+}
