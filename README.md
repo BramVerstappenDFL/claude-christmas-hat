@@ -7,11 +7,11 @@ December 1st and off again in January, so you can leave it installed all year.
 
 ```
 🎅🎄  ─●──●──●──●──●──●──●──●──●──●──●──●──●──●──●──●──●──●──●──●─
-🎅🎄  Claude is wearing the hat this month · 23 days until Christmas   *    ·
+🎅🎄  23 days until Christmas     *       ·          *        ·      *
 ```
 
-The banner is two rows tall and adapts to the window width: on narrower windows the text gets
-shorter ("Merry December · 23d to Christmas"), and on very narrow ones only the countdown stays.
+The banner is two rows tall and adapts to the window width: the lights and snow fill whatever
+room there is, and on narrower windows the countdown gets shorter ("23d to Christmas").
 Collapse it any time with the `[-]` at its right.
 
 ## Install

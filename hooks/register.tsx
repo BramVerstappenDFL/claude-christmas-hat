@@ -16,8 +16,6 @@ const GAP = 2
 const TWINKLE_MS = 500
 
 // Longest first: the banner uses the first that fits the room it has.
-const TITLES = ['Claude is wearing the hat this month', 'Merry December', '']
-
 function countdowns(day: number): string[] {
   if (day < 24) {
     const left = 25 - day
@@ -95,20 +93,8 @@ export const register: Register = on => {
     const room = width - iconWidth
     if (room < 4) return icon ? <Box width={width}>{icon}</Box> : next(e)
 
-    // The second row: title and countdown side by side, the longest pair that fits.
-    const counts = countdowns(now.getDate())
-    let title = ''
-    let sub = fit(counts, room)
-    pick: for (const t of TITLES.filter(Boolean)) {
-      for (const c of counts.filter(Boolean)) {
-        if (t.length + 3 + c.length <= room) {
-          title = t
-          sub = c
-          break pick
-        }
-      }
-    }
-    const textLength = title ? title.length + 3 + sub.length : sub.length
+    // The second row: the countdown, then snow.
+    const sub = fit(countdowns(now.getDate()), room)
 
     const stillLights = Array.from({ length: room }, (_, i) =>
       i % 3 === 1 ? (
@@ -138,14 +124,8 @@ export const register: Register = on => {
             <Text wrap="clip">{stillLights}</Text>
           )}
           <Text wrap="clip">
-            {title ? (
-              <Text color={GOLD} bold>
-                {title}
-              </Text>
-            ) : null}
-            {title ? <Text color={SNOW}>{' · '}</Text> : null}
             <Text color={GREEN}>{sub}</Text>
-            <Text color={SNOW}>{snow(room - textLength)}</Text>
+            <Text color={SNOW}>{snow(room - sub.length)}</Text>
           </Text>
         </Box>
       </Box>
