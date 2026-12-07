@@ -8,8 +8,9 @@
 
 <p align="center"><a href="media/demo.mp4">Watch it as a video</a></p>
 
-A Claude Code mod that decorates the prompt in December: a small pixel-art Claude wearing a
-Santa hat next to a Christmas tree with twinkling lights, a garland of blinking lights across
+A Claude Code mod that decorates the prompt in December: a small pixel-art Claude in a Santa
+hat, sitting on a red cushion and gazing up at a Christmas tree with twinkling lights (tapping a foot, blinking and
+glancing up at the star now and then), a garland of blinking lights across
 the window, and a countdown to Christmas with a bit of snow. It switches itself on on
 December 1st and off again in January, so you can leave it installed all year.
 

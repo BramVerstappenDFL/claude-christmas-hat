@@ -1,25 +1,32 @@
-// The banner's picture: Claude in a tall Santa hat beside a Christmas tree, as pixel art
-// drawn into one small image, with the tree's lights in a few frames for twinkling.
+// The banner's picture: Claude in a Santa hat, sitting on a cushion and looking up at a
+// Christmas tree, as pixel art drawn into one small image. The frames twinkle the tree's lights
+// and give Claude a calm idle loop: a foot tap, a glance up at the star, and a blink.
 
 // '.' is transparent; digits 1-5 on the tree are light bulbs, colored per frame.
+// Claude faces right, towards the tree, sitting on a cushion with the legs stretched out in front.
+// Claude is drawn smaller than the tree and stands on the same floor, so the top rows are empty.
 const MASCOT = [
-  '........RRWW..',
-  '.......RRDWW..',
-  '......RRRRD...',
-  '.....RRRRRRD..',
-  '...RRRRRRRRRD.',
-  '.WWWWWWWWWWWWG',
-  '.WWWWWWWWWWWWG',
-  '..OOOOOOOOOO..',
-  '..OOOOOOOOOO..',
-  '..OOOOEOOEOO..',
-  'OOOOOOEOOEOOOO',
-  'OOOOOOOOOOOOOO',
-  '..OOOOOOOOOO..',
-  '..OOOOOOOOOO..',
-  '...O.O..O.O...',
-  '...O.O..O.O...',
+  '.............',
+  '.............',
+  '.............',
+  '...DRRR......',
+  '.WDRRRRRR....',
+  'WW.RRRRRRR...',
+  '.WWWWWWWWW...',
+  '..OOOOOOOO...',
+  '..OOOOEOEO...',
+  '..OOOOEOEO...',
+  '.OOOOOOOOOO..',
+  '..OOOOOOOOQQ.',
+  '..OOOOOOOOOOO',
+  '.KKKKKKKKKK..',
+  'KKKKKKKKKKKK.',
+  '.CCCCCCCCCC..',
 ] as const
+
+const EYE_ROW = 8 // the top of the eyes; they are two pixels tall
+const EYE_COLUMNS = [6, 8] // towards the tree
+const FOOT = { row: 12, column: 12 } // the tip of the near foot, which taps now and then
 
 const TREE = [
   '......Y......',
@@ -47,7 +54,10 @@ const COLORS: Record<string, number> = {
   W: 0xf8f9fa, // fur
   G: 0xced4da, // shaded fur
   O: 0xd97757, // Claude orange
+  Q: 0xb35a3d, // the far leg, in shade
   E: 0x1f1410, // eyes
+  K: 0xc92a2a, // cushion
+  C: 0x8f1d1d, // the cushion's shaded underside
   Y: 0xffd43b, // star
   T: 0x2f9e44, // tree
   B: 0x8a5a2b, // trunk
@@ -56,9 +66,11 @@ const COLORS: Record<string, number> = {
 const BULBS = [0xff6b6b, 0xffd43b, 0x74c0fc, 0xda77f2, 0xffffff]
 const BULB_OFF = 0x1b5e2a
 
-export const ART_WIDTH = MASCOT[0].length + GAP + TREE[0].length // 29
+export const ART_WIDTH = MASCOT[0].length + GAP + TREE[0].length // 28
 export const ART_HEIGHT = MASCOT.length // 16
-export const FRAMES = 4
+// 16 frames at the twinkle rate: a foot tap, a look up at the star in the middle of the loop,
+// and one blink.
+export const FRAMES = 16
 
 // Each art pixel becomes SCALE x SCALE image pixels, so the terminal's scaling stays crisp.
 const SCALE = 6
@@ -75,9 +87,33 @@ function color(c: string, frame: number): number | null {
   return COLORS[c] ?? null
 }
 
+// Claude for one frame of the idle loop. Only small parts move, so the figure stays put.
+function mascot(frame: number): string[] {
+  const rows = MASCOT.map(row => row.replaceAll('E', 'O').split(''))
+  const set = (row: number, column: number, c: string) => {
+    const r = rows[row]
+    if (r) r[column] = c
+  }
+  const lookUp = frame >= 6 && frame < 12
+  const blink = frame === 14
+  const top = lookUp ? EYE_ROW - 1 : EYE_ROW
+  for (const column of EYE_COLUMNS) {
+    if (!blink) set(top, column, 'E')
+    set(top + 1, column, 'E')
+  }
+  // A little foot tap: the toes lift for a moment.
+  if (frame === 2 || frame === 3) {
+    set(FOOT.row, FOOT.column, '.')
+    set(FOOT.row - 1, FOOT.column, 'O')
+  }
+  return rows.map(r => r.join(''))
+}
+
+const MASCOTS = Array.from({ length: FRAMES }, (_, n) => mascot(n))
+
 function pixelAt(x: number, y: number, frame: number): number | null {
   const mascotWidth = MASCOT[0].length
-  if (x < mascotWidth) return color(MASCOT[y]?.[x] ?? '.', frame)
+  if (x < mascotWidth) return color(MASCOTS[frame]?.[y]?.[x] ?? '.', frame)
   const tx = x - mascotWidth - GAP
   if (tx < 0) return null
   return color(TREE[y]?.[tx] ?? '.', frame)
