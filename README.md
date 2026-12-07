@@ -1,5 +1,7 @@
 # Claude Christmas hat
 
+[![Listed on ClaudeMod](https://img.shields.io/badge/Listed%20on-ClaudeMod-10b981?style=flat-square)](https://www.claudemod.com/mods/christmas-banner)
+
 <p align="center">
   <img src="media/demo.gif" alt="Claude in a Santa hat beside a twinkling Christmas tree, under a garland of blinking lights, with a countdown to Christmas above the Claude Code prompt" width="100%">
 </p>
@@ -39,6 +41,8 @@ In the desktop app: click + next to the prompt box, then Plugins, Add marketplac
 
 Answer `y` to add the marketplace, then pick a scope. New sessions show the banner; restart
 sessions that were already open.
+
+It's also listed on [ClaudeMod](https://www.claudemod.com/mods/christmas-banner).
 
 ## Notes
 
