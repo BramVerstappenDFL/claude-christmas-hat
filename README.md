@@ -3,10 +3,8 @@
 [![Listed on ClaudeMod](https://img.shields.io/badge/Listed%20on-ClaudeMod-10b981?style=flat-square)](https://www.claudemod.com/mods/christmas-banner)
 
 <p align="center">
-  <img src="media/demo.gif" alt="Claude in a Santa hat beside a twinkling Christmas tree, under a garland of blinking lights, with a countdown to Christmas above the Claude Code prompt" width="100%">
+  <img src="media/demo.gif" alt="Claude in a Santa hat sitting on a red cushion beside a twinkling Christmas tree, under a garland of blinking lights, with a countdown to Christmas above the Claude Code prompt" width="100%">
 </p>
-
-<p align="center"><a href="media/demo.mp4">Watch it as a video</a></p>
 
 A Claude Code mod that decorates the prompt in December: a small pixel-art Claude in a Santa
 hat, sitting on a red cushion and gazing up at a Christmas tree with twinkling lights (tapping a foot, blinking and
